@@ -1,14 +1,53 @@
 # low-ai-tech-writing
 
-[中文版](README.zh-CN.md)
+**Language:** English | **[简体中文文档 (README.zh-CN.md)](README.zh-CN.md)**
 
 A practical playbook, two-stage prompt suite, Agent Skill, and zero-dependency Python analyzer for reducing AI-detector flags in English technical specifications, system design documents, and coursework reports without sacrificing grammar, causality, or domain precision.
 
 Repository: `https://github.com/ubttttt/low-ai-tech-writing`
 
+[Quick Start](#quick-start) · [Why Surface Edits Fail](#why-surface-edits-fail) · [6 Techniques](#six-distilled-rewriting-techniques) · [5 Guardrails](#five-anti-degradation-guardrails) · [Repository Layout](#repository-layout) · [License](#license)
+
 ---
 
-## Why Surface Edits Fail: The Core Mechanism
+## Quick Navigation
+
+| Goal | Start Here |
+| :--- | :--- |
+| Copy two-stage LLM prompts to rewrite and audit an English technical doc | Stage 1: [prompts/rewrite-tech-doc.md](prompts/rewrite-tech-doc.md) -> Stage 2: [prompts/quality-audit.md](prompts/quality-audit.md) |
+| Read concrete engineering before/after comparisons and common pitfalls | [examples/before-after.md](examples/before-after.md) |
+| Analyze a local `.md`, `.txt`, or `.docx` file with zero pip dependencies | [Quick Start](#quick-start) / [scripts/style_metrics.py](scripts/style_metrics.py) |
+| Install as an Agent Skill (Claude Code / Codex / OpenCode) | [SKILL.md](SKILL.md) |
+
+---
+
+## Quick Start
+
+### 1. Two-Stage Prompt Pipeline
+1. **Stage 1 (Rewrite):** Open [prompts/rewrite-tech-doc.md](prompts/rewrite-tech-doc.md), copy the fenced prompt into your LLM session, and append your draft sections.
+2. **Stage 2 (Audit):** Open [prompts/quality-audit.md](prompts/quality-audit.md), copy the audit prompt, and pass the rewritten output through it to catch both leftover LLM patterns and any paraphraser damage.
+
+### 2. Install as an Agent Skill
+Copy [SKILL.md](SKILL.md) (along with `prompts/`, `examples/`, and `scripts/`) into your agent platform's local skill directory under `low-ai-tech-writing/`:
+
+```bash
+git clone https://github.com/ubttttt/low-ai-tech-writing.git
+```
+
+Agents supporting the `SKILL.md` frontmatter convention will automatically load the workflow when revising or auditing English technical specifications.
+
+### 3. Run the Zero-Dependency Style Analyzer
+`scripts/style_metrics.py` uses only the Python 3 standard library and supports `.md`, `.txt`, and `.docx` files:
+
+```bash
+python scripts/style_metrics.py path/to/doc.md
+python scripts/style_metrics.py --compare draft.md rewritten.md
+python scripts/style_metrics.py --json path/to/doc.md
+```
+
+---
+
+## Why Surface Edits Fail
 
 Swapping a handful of cliché buzzwords or leaving spelling mistakes in a draft rarely moves sliding-window AI detector scores. In an anonymized ~6,400-word technical specification case study comparing a high-AI draft against a low-AI revision of the same document:
 
@@ -53,32 +92,6 @@ Automated paraphrasers often lower AI scores by introducing grammatical defects 
 3. **Never Invert Cause and Effect:** Preserve which entity blocks, triggers, or modifies another; reject passive inversions that swap agent and target roles.
 4. **Never Drift Domain Terms or Register:** Maintain exact role names, system entities, UI labels, and formal specification tone across the document; never inject casual web phrasing such as `please see below`.
 5. **Never Add Awkward Hyphens or Truncated Sentences:** Reject invented compound hyphens (`open-ticket`, `wide-supervisor`, `later-time`) and inspect every sentence to confirm a complete predicate and ending punctuation.
-
----
-
-## Quick Start
-
-### 1. Two-Stage Prompt Pipeline
-1. **Stage 1 (Rewrite):** Open [prompts/rewrite-tech-doc.md](prompts/rewrite-tech-doc.md), copy the fenced prompt into your LLM session, and append your draft sections.
-2. **Stage 2 (Audit):** Open [prompts/quality-audit.md](prompts/quality-audit.md), copy the audit prompt, and pass the rewritten output through it to catch both leftover LLM patterns and any paraphraser damage.
-
-### 2. Install as an Agent Skill
-Copy [SKILL.md](SKILL.md) (along with `prompts/`, `examples/`, and `scripts/`) into your agent platform's local skill directory under `low-ai-tech-writing/`:
-
-```bash
-git clone https://github.com/ubttttt/low-ai-tech-writing.git
-```
-
-Agents supporting the `SKILL.md` frontmatter convention will automatically load the workflow when revising or auditing English technical specifications.
-
-### 3. Run the Zero-Dependency Style Analyzer
-`scripts/style_metrics.py` uses only the Python 3 standard library and supports `.md`, `.txt`, and `.docx` files:
-
-```bash
-python scripts/style_metrics.py path/to/doc.md
-python scripts/style_metrics.py --compare draft.md rewritten.md
-python scripts/style_metrics.py --json path/to/doc.md
-```
 
 ---
 
