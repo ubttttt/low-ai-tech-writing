@@ -88,6 +88,7 @@ low-ai-tech-writing/
 ├── README.zh-CN.md
 ├── SKILL.md
 ├── LICENSE
+├── .gitignore
 ├── prompts/
 │   ├── rewrite-tech-doc.md
 │   └── quality-audit.md

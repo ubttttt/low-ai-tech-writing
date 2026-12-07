@@ -23,7 +23,7 @@ Flag every sentence exhibiting any of these defects:
 2. **Hallucinated Words or Acronyms**: Suspicious uppercase abbreviations, malapropisms (`ensue` instead of `ensure`), or garbled words likely guessed from a source typo.
 3. **Inverted Causality or Subject Drift**: Passive or active rewrites that reverse who blocks, triggers, or owns an action relative to technical logic.
 4. **Domain Term or Register Drift**: Inconsistent naming of roles, entities, UI labels, or requirement IDs (`FR-01`, `UC-02`), or casual web phrases (`please see below`, `click here`) inside formal specifications.
-5. **Awkward Hyphens and Truncated Clauses**: Non-standard hyphenated modifiers (`open-ticket`, `wide-administrator`, `later-time`), dangling prepositions, or incomplete sentences lacking a main verb or ending mid-phrase.
+5. **Awkward Hyphens and Truncated Clauses**: Non-standard hyphenated modifiers (`open-ticket`, `wide-supervisor`, `later-time`), dangling prepositions, or incomplete sentences lacking a main verb or ending mid-phrase.
 
 ## Required Output Format
 Provide:
