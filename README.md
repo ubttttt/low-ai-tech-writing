@@ -6,7 +6,7 @@ A practical playbook, two-stage prompt suite, Agent Skill, and zero-dependency P
 
 Repository: `https://github.com/ubttttt/low-ai-tech-writing`
 
-[Quick Start](#quick-start) · [Why Surface Edits Fail](#why-surface-edits-fail) · [6 Techniques](#six-distilled-rewriting-techniques) · [5 Guardrails](#five-anti-degradation-guardrails) · [Repository Layout](#repository-layout) · [License](#license)
+[Install with Your Agent](#install-with-your-agent) · [Quick Start](#quick-start) · [Why Surface Edits Fail](#why-surface-edits-fail) · [6 Techniques](#six-distilled-rewriting-techniques) · [5 Guardrails](#five-anti-degradation-guardrails) · [Repository Layout](#repository-layout) · [License](#license)
 
 ---
 
@@ -14,10 +14,33 @@ Repository: `https://github.com/ubttttt/low-ai-tech-writing`
 
 | Goal | Start Here |
 | :--- | :--- |
+| Let your AI agent download and install this skill automatically | [Install with Your Agent (Copy Prompt)](#install-with-your-agent) / [SKILL.md](SKILL.md) |
 | Copy two-stage LLM prompts to rewrite and audit an English technical doc | Stage 1: [prompts/rewrite-tech-doc.md](prompts/rewrite-tech-doc.md) -> Stage 2: [prompts/quality-audit.md](prompts/quality-audit.md) |
 | Read concrete engineering before/after comparisons and common pitfalls | [examples/before-after.md](examples/before-after.md) |
 | Analyze a local `.md`, `.txt`, or `.docx` file with zero pip dependencies | [Quick Start](#quick-start) / [scripts/style_metrics.py](scripts/style_metrics.py) |
-| Install as an Agent Skill (Claude Code / Codex / OpenCode) | [SKILL.md](SKILL.md) |
+
+---
+
+## Install with Your Agent
+
+Paste the prompt below into Claude Code, Codex, Cursor, OpenCode, Antigravity, or any coding agent with terminal access to download and install this skill automatically:
+
+```text
+Please install the low-ai-tech-writing Agent Skill from https://github.com/ubttttt/low-ai-tech-writing by following these steps:
+
+1. If `npx` is available in this environment, try running `npx --yes skills add ubttttt/low-ai-tech-writing` first (add `-g -y` if global installation is confirmed; if whether to install globally or at the project level is unclear, ask me first before proceeding).
+2. If `npx` is unavailable, fails, or does not populate the companion directories (`prompts/`, `examples/`, `scripts/`), run `git clone --depth 1 https://github.com/ubttttt/low-ai-tech-writing.git` into a temporary directory, detect the local skill directory actually loaded by your agent runtime (such as `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, or the current workspace `.agents/skills/` or `.claude/skills/`), copy `SKILL.md`, `prompts/`, `examples/`, and `scripts/` into `<skills-dir>/low-ai-tech-writing/`, and delete the temporary clone directory.
+3. Verify that `SKILL.md`, `prompts/rewrite-tech-doc.md`, `prompts/quality-audit.md`, `examples/before-after.md`, and `scripts/style_metrics.py` are all present in the installed directory, and run `python scripts/style_metrics.py --help` (or `python3`) to confirm the analyzer works.
+4. Report the final installation path and confirm that the `low-ai-tech-writing` skill is ready to use.
+```
+
+Or install manually via CLI:
+
+```bash
+npx skills add ubttttt/low-ai-tech-writing
+# If cloning manually, copy SKILL.md, prompts/, examples/, and scripts/ into <skills-dir>/low-ai-tech-writing/
+git clone https://github.com/ubttttt/low-ai-tech-writing.git
+```
 
 ---
 
@@ -27,16 +50,7 @@ Repository: `https://github.com/ubttttt/low-ai-tech-writing`
 1. **Stage 1 (Rewrite):** Open [prompts/rewrite-tech-doc.md](prompts/rewrite-tech-doc.md), copy the fenced prompt into your LLM session, and append your draft sections.
 2. **Stage 2 (Audit):** Open [prompts/quality-audit.md](prompts/quality-audit.md), copy the audit prompt, and pass the rewritten output through it to catch both leftover LLM patterns and any paraphraser damage.
 
-### 2. Install as an Agent Skill
-Copy [SKILL.md](SKILL.md) (along with `prompts/`, `examples/`, and `scripts/`) into your agent platform's local skill directory under `low-ai-tech-writing/`:
-
-```bash
-git clone https://github.com/ubttttt/low-ai-tech-writing.git
-```
-
-Agents supporting the `SKILL.md` frontmatter convention will automatically load the workflow when revising or auditing English technical specifications.
-
-### 3. Run the Zero-Dependency Style Analyzer
+### 2. Run the Zero-Dependency Style Analyzer
 `scripts/style_metrics.py` uses only the Python 3 standard library and supports `.md`, `.txt`, and `.docx` files:
 
 ```bash

@@ -6,7 +6,7 @@
 
 仓库地址：`https://github.com/ubttttt/low-ai-tech-writing`
 
-[快速开始](#快速开始) · [底层机理](#底层机理) · [6 项核心改写技术](#6-项核心改写技术) · [5 条防降质红线](#5-条防降质红线) · [仓库目录结构](#仓库目录结构) · [开源协议](#开源协议)
+[Agent 一键安装](#让你的-ai-agent-一键安装) · [快速开始](#快速开始) · [底层机理](#底层机理) · [6 项核心改写技术](#6-项核心改写技术) · [5 条防降质红线](#5-条防降质红线) · [仓库目录结构](#仓库目录结构) · [开源协议](#开源协议)
 
 ---
 
@@ -14,10 +14,33 @@
 
 | 使用场景 | 对应入口 |
 | :--- | :--- |
+| 让你的 AI Agent 自动下载并安装本 Skill（复制提示词即用） | [让你的 AI Agent 一键安装](#让你的-ai-agent-一键安装) / [SKILL.md](SKILL.md) |
 | 复制两阶段大模型提示词，改写并审计英文技术文档 | 第一阶段：[prompts/rewrite-tech-doc.md](prompts/rewrite-tech-doc.md) -> 第二阶段：[prompts/quality-audit.md](prompts/quality-audit.md) |
 | 查看工程正反改写对比案例与常见机械降 AI 陷阱 | [examples/before-after.md](examples/before-after.md) |
 | 零第三方依赖分析本地 `.md`、`.txt` 或 `.docx` 文档指标 | [快速开始](#快速开始) / [scripts/style_metrics.py](scripts/style_metrics.py) |
-| 作为 Agent Skill 安装使用（Claude Code / Codex / OpenCode） | [SKILL.md](SKILL.md) |
+
+---
+
+## 让你的 AI Agent 一键安装
+
+把下面这段提示词直接复制发给 Claude Code、Codex、Cursor、OpenCode、Antigravity 或任意具备终端能力的 AI Agent，即可让它自动完成下载、安装与可用性校验：
+
+```text
+请帮我从 https://github.com/ubttttt/low-ai-tech-writing 下载并安装 low-ai-tech-writing Skill，按以下步骤执行：
+
+1. 若当前环境中有 `npx`，优先尝试运行 `npx --yes skills add ubttttt/low-ai-tech-writing`（如确认全局安装可加 `-g -y`；若不确定应安装到全局还是当前项目目录，请先向我确认）。
+2. 若 `npx` 不可用、执行失败，或未能完整同步配套目录（`prompts/`、`examples/`、`scripts/`），请运行 `git clone --depth 1 https://github.com/ubttttt/low-ai-tech-writing.git` 拉取到临时目录，识别当前 Agent 实际加载的本地技能目录（例如 `~/.agents/skills/`、`~/.claude/skills/`、`~/.codex/skills/`，或工作区 `.agents/skills/`、`.claude/skills/`），将 `SKILL.md`、`prompts/`、`examples/` 和 `scripts/` 完整复制到 `<skills-dir>/low-ai-tech-writing/`，然后删除临时目录。
+3. 核对已安装目录中是否存在 `SKILL.md`、`prompts/rewrite-tech-doc.md`、`prompts/quality-audit.md`、`examples/before-after.md` 和 `scripts/style_metrics.py`，并运行 `python scripts/style_metrics.py --help`（或 `python3`）确认分析脚本可正常执行。
+4. 向我汇报最终安装路径，并确认 `low-ai-tech-writing` Skill 已安装就绪、可直接调用。
+```
+
+或手动通过命令行安装：
+
+```bash
+npx skills add ubttttt/low-ai-tech-writing
+# 若手动 clone，请将 SKILL.md、prompts/、examples/ 和 scripts/ 复制到 <skills-dir>/low-ai-tech-writing/
+git clone https://github.com/ubttttt/low-ai-tech-writing.git
+```
 
 ---
 
@@ -27,14 +50,7 @@
 1. **第一阶段（结构改写）：** 打开 [prompts/rewrite-tech-doc.md](prompts/rewrite-tech-doc.md)，复制代码块中的提示词到大模型会话中，随后粘贴待改写的英文段落。
 2. **第二阶段（质量与风格核验）：** 打开 [prompts/quality-audit.md](prompts/quality-audit.md)，使用审计提示词检查成稿中是否仍残留 AI 模板或机械改写损伤。
 
-### 2. 作为 Agent Skill 安装
-将仓库克隆到本地后，把 [SKILL.md](SKILL.md) 连同 `prompts/`、`examples/` 与 `scripts/` 放入支持 `SKILL.md` 规范的 Agent 技能目录中即可触发使用：
-
-```bash
-git clone https://github.com/ubttttt/low-ai-tech-writing.git
-```
-
-### 3. 运行零依赖 Python 3 指标分析脚本
+### 2. 运行零依赖 Python 3 指标分析脚本
 `scripts/style_metrics.py` 仅使用 Python 3 标准库，支持 `.md`、`.txt` 与 `.docx` 文档：
 
 ```bash
